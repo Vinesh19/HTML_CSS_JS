@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Basics</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+
+      .section {
+        margin: 20px 0;
+        padding: 15px;
+        background: #f9f9f9;
+        border-left: 4px solid #4caf50;
+      }
+
+      button {
+        background: #4caf50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      button:hover {
+        background: #45a049;
+      }
+
+      input,
+      select {
+        padding: 8px;
+        margin: 5px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .highlight {
+        background: yellow;
+        padding: 5px;
+      }
+
+      .output {
+        background: #e8f5e9;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 5px;
+        min-height: 20px;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      li {
+        background: #fff;
+        margin: 5px 0;
+        padding: 10px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 id="mainTitle">DOM Basics</h1>
+
+      <!-- 1. Selecting Elements -->
+      <div class="section">
+        <h3>1. Selecting Elements</h3>
+        <p class="demo-text">This is a paragraph</p>
+        <p class="demo-text">Another paragraph</p>
+        <button onclick="selectElements()">Select & Show Elements</button>
+        <div id="selectOutput" class="output"></div>
+      </div>
+
+      <!-- 2. Changing Content -->
+      <div class="section">
+        <h3>2. Changing Content</h3>
+        <p id="contentText">Original text here</p>
+        <button onclick="changeContent()">Change innerHTML</button>
+        <button onclick="changeText()">Change textContent</button>
+      </div>
+
+      <!-- 3. Changing Styles -->
+      <div class="section">
+        <h3>3. Changing Styles</h3>
+        <div
+          id="styleBox"
+          style="width: 100px; height: 100px; background: lightblue"
+        ></div>
+        <button onclick="changeStyle()">Change Style</button>
+        <button onclick="resetStyle()">Reset Style</button>
+      </div>
+
+      <!-- 4. Working with Classes -->
+      <div class="section">
+        <h3>4. Working with Classes</h3>
+        <p id="classText">This text can be highlighted</p>
+        <button onclick="addClass()">Add Class</button>
+        <button onclick="removeClass()">Remove Class</button>
+        <button onclick="toggleClass()">Toggle Class</button>
+      </div>
+
+      <!-- 5. Getting/Setting Attributes -->
+      <div class="section">
+        <h3>5. Attributes</h3>
+        <img
+          id="demoImage"
+          src="data:image/jpeg;base64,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"
+          alt="Demo"
+          width="150"
+        />
+        <br />
+        <button onclick="changeImage()">Change Image</button>
+        <button onclick="showAttribute()">Show Attributes</button>
+        <div id="attrOutput" class="output"></div>
+      </div>
+
+      <!-- 6. Creating & Adding Elements  <li>Item 3</li>-->
+      <div class="section">
+        <h3>6. Creating Elements</h3>
+        <ul id="itemList">
+          <li>Item 1</li>
+          <li>Item 2</li>
+        </ul>
+        <input type="text" id="newItem" placeholder="Enter item name" />
+        <button onclick="addItem()">Add Item</button>
+        <button>Remove Last</button>
+      </div>
+
+      <!-- 7. Event Handling -->
+      <div class="section">
+        <h3>7. Event Handling</h3>
+        <button id="eventBtn">Click Me!</button>
+        <input type="text" id="eventInput" placeholder="Type something..." />
+        <select id="eventSelect">
+          <option>Option 1</option>
+          <option>Option 2</option>
+          <option>Option 3</option>
+        </select>
+        <div id="eventOutput" class="output"></div>
+      </div>
+
+      <!-- 8. Traversing DOM -->
+      <div class="section">
+        <h3>8. DOM Traversal</h3>
+        <div id="parentDiv">
+          <p id="childPara">I am a child paragraph</p>
+          <span>I am a sibling</span>
+        </div>
+        <button onclick="showRelation()">Show Parent/Child Relations</button>
+        <div id="traverseOutput" class="output"></div>
+      </div>
+
+      <!-- BOM Section -->
+      <div class="section">
+        <h2>What is BOM?</h2>
+        <div>
+          <strong>BOM (Browser Object Model)</strong> allows JavaScript to
+          interact with the browser.<br /><br />
+          <strong>Main Objects:</strong>
+          <ul style="margin-top: 10px">
+            <li>
+              <strong>window</strong> - The browser window (top-level object)
+            </li>
+            <li><strong>navigator</strong> - Browser information</li>
+            <li><strong>location</strong> - Current URL information</li>
+            <li><strong>history</strong> - Browser history</li>
+            <li><strong>screen</strong> - Screen information</li>
+          </ul>
+        </div>
+
+        <button onclick="showBOMInfo()">Show BOM Information</button>
+        <div id="bomOutput" class="output"></div>
+      </div>
+    </div>
+
+    <script>
+      function showBOMInfo() {
+        const output = document.getElementById("bomOutput");
+        output.innerHTML = `
+                 <strong>Windows Information : </strong><br />
+                  width: ${window.innerWidth}px <br />
+                  height: ${window.innerHeight}px <br />
+
+                  <strong>Browser Information : </strong><br />
+                  Browser: ${navigator.appName} <br />
+                  platform: ${navigator.platform} <br />
+                  User Agent: ${navigator.userAgent} <br />
+
+                  <strong>Location : </strong><br />
+                  URL: ${location.href}<br />
+                  protocol: ${location.protocol}<br />
+                  Host: ${location.host}<br /><br />
+
+                  <strong>Screen : </strong><br />
+                  width: ${screen.width}px <br />
+                  height: ${screen.height}px <br />
+        
+        `;
+      }
+
+      function selectElements() {
+        // console.log("doc", document);
+
+        // getElementById - selects single element by ID
+        const title = document.getElementById("mainTitle");
+
+        // getElementsByClassName - returns HTMLCollection
+        const sections = document.getElementsByClassName("section");
+
+        // querySelector - Selects first matching element
+        const firstP = document.querySelector(".demo-text");
+
+        // querySelectorAll - selects all matching elements
+        const allP = document.querySelectorAll(".demo-text");
+
+        const output = `<strong>Selected Elements : </strong>
+                        Title: ${title.textContent} <br/>
+                        Section count: ${sections.length} <br/>
+                        First paragraph: ${firstP.textContent} <br/>
+                        All paragraphs count: ${allP.length}`;
+
+        document.getElementById("selectOutput").innerHTML = output;
+      }
+
+      function changeContent() {
+        const element = document.getElementById("contentText");
+        element.innerHTML = `<strong>Changed With innerHTML! </strong>`;
+      }
+
+      function changeText() {
+        const element = document.getElementById("contentText");
+        element.textContent = "Changed with textContent!";
+      }
+
+      function changeStyle() {
+        const box = document.getElementById("styleBox");
+        box.style.width = "200px";
+        box.style.height = "200px";
+        box.style.background = "red";
+        box.style.borderRadius = "50%";
+      }
+
+      function resetStyle() {
+        const box = document.getElementById("styleBox");
+        box.style.width = "100px";
+        box.style.height = "100px";
+        box.style.background = "lightblue";
+        box.style.borderRadius = "0";
+      }
+
+      function addClass() {
+        document.getElementById("classText").classList.add("highlight");
+      }
+
+      function removeClass() {
+        document.getElementById("classText").classList.remove("highlight");
+      }
+
+      function toggleClass() {
+        document.getElementById("classText").classList.toggle("highlight");
+      }
+
+      function changeImage() {
+        const img = document.getElementById("demoImage");
+        img.setAttribute(
+          "src",
+          "data:image/jpeg;base64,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"
+        );
+        img.setAttribute("alt", "Parrot");
+      }
+
+      function showAttribute() {
+        const img = document.getElementById("demoImage");
+        const output = `<strong>Image Attribute: </strong><br />
+                        src: ${img.getAttribute("src")} <br />
+                        alt: ${img.getAttribute("alt")}<br />
+                        width: ${img.getAttribute("width")}<br />`;
+
+        document.getElementById("attrOutput").innerHTML = output;
+      }
+
+      function addItem() {
+        const input = document.getElementById("newItem");
+        const list = document.getElementById("itemList");
+
+        if (input.value.trim() !== "") {
+          // create new element
+          const newLi = document.createElement("li");
+
+          newLi.textContent = input.value;
+
+          list.appendChild(newLi);
+
+          input.value = "";
+        }
+      }
+
+      document
+        .getElementById("eventBtn")
+        .addEventListener("click", function () {
+          document.getElementById("eventOutput").innerHTML =
+            "<strong>Button clicked!</strong>";
+        });
+
+      document
+        .getElementById("eventInput")
+        .addEventListener("input", function (e) {
+          console.log(e);
+
+          document.getElementById(
+            "eventOutput"
+          ).innerHTML = `We typed: <strong>${e.target.value}</strong>`;
+        });
+
+      document
+        .getElementById("eventSelect")
+        .addEventListener("change", function (e) {
+          console.log(e);
+          document.getElementById(
+            "eventOutput"
+          ).innerHTML = `We select: <strong>${e.target.value}</strong>`;
+        });
+
+      function showRelation() {
+        const child = document.getElementById("childPara");
+        const parent = child.parentElement;
+        const sib = child.nextElementSibling;
+
+        const output = `<strong>DOM Relation</strong><br />
+                         child element: ${child.tagName} - ${child.textContent}<br />
+                          parent element: ${parent.tagName} - ${parent.textContent}<br />
+                           sib element: ${sib.tagName} - ${sib.textContent}<br />`;
+
+        document.getElementById("traverseOutput").innerHTML = output;
+      }
+    </script>
+  </body>
+</html>

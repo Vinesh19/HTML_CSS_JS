@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Cards</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 2rem;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .card {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card h2 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-size: 1.5rem;
+      }
+
+      .card p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Tablet: 768px and below */
+      @media (max-width: 768px) {
+        .card-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        h1 {
+          font-size: 1.5rem;
+        }
+      }
+
+      /* Mobile: 480px and below */
+      @media (max-width: 480px) {
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 1.2rem;
+        }
+
+        .card {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Responsive Card Layout Example</h1>
+
+      <div class="card-grid">
+        <div class="card">
+          <h2>Design</h2>
+          <p>
+            Create beautiful and intuitive user interfaces that engage users.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Development</h2>
+          <p>
+            Build responsive and performant web applications with modern tools.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Deploy</h2>
+          <p>Launch your projects to the world with confidence and ease.</p>
+        </div>
+
+        <div class="card">
+          <h2>Mobile First</h2>
+          <p>Design experiences that work seamlessly on all devices.</p>
+        </div>
+
+        <div class="card">
+          <h2>Performance</h2>
+          <p>Optimize your applications for speed and efficiency.</p>
+        </div>
+
+        <div class="card">
+          <h2>Security</h2>
+          <p>Protect user data and ensure safe browsing experiences.</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 15px;
+        max-width: 600px;
+        width: 100%;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        color: #667eea;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        color: #666;
+      }
+
+      .question {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .option {
+        background: #f5f5f5;
+        border: 2px solid #e0e0e0;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .option:hover {
+        background: #e8e8e8;
+      }
+
+      .option.selected {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+      }
+
+      .option.correct {
+        background: #4caf50;
+        color: white;
+      }
+
+      .option.wrong {
+        background: #f44336;
+        color: white;
+      }
+
+      .btn {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+
+      .result {
+        text-align: center;
+        display: none;
+      }
+
+      .result.show {
+        display: block;
+      }
+
+      .score {
+        font-size: 48px;
+        font-weight: bold;
+        color: #667eea;
+        margin: 20px 0;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>JavaScript Quiz</h1>
+
+      <div id="quiz">
+        <div class="info">
+          <span
+            >Question <span id="current">1</span> of
+            <span id="total">5</span></span
+          >
+          <span>Score: <span id="score">0</span></span>
+        </div>
+        <div class="question" id="question"></div>
+        <div id="options"></div>
+        <button class="btn" id="nextBtn" disabled>Next Question</button>
+      </div>
+
+      <div class="result" id="result">
+        <h2>Quiz Complete!</h2>
+        <div class="score" id="finalScore"></div>
+        <p id="message"></p>
+        <button class="btn" onclick="window.location.reload()">Restart</button>
+      </div>
+    </div>
+
+    <script>
+      const quiz = [
+        {
+          question: "What does DOM stand for?",
+          options: [
+            "Document Object Model",
+            "Data Object Model",
+            "Document Oriented Model",
+            "Digital Object Manager",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "Which method is used to add an element at the end of an array?",
+          options: ["shift()", "unshift()", "push()", "pop()"],
+          correct: 2,
+        },
+        {
+          question: "What will 'typeof []' return in JavaScript?",
+          options: ["array", "object", "null", "undefined"],
+          correct: 1,
+        },
+        {
+          question:
+            "Which symbol is used for single-line comments in JavaScript?",
+          options: ["#", "//", "/*", "<!--"],
+          correct: 1,
+        },
+        {
+          question: "What does JSON stand for?",
+          options: [
+            "JavaScript Object Notation",
+            "Java Source Open Network",
+            "JavaScript Online Notation",
+            "Java Syntax Object Naming",
+          ],
+          correct: 0,
+        },
+      ];
+
+      let currentIndex = 0,
+        score = 0,
+        selected = null;
+
+      const questionEl = document.getElementById("question");
+      const optionsEl = document.getElementById("options");
+      const nextBtn = document.getElementById("nextBtn");
+      const scoreEl = document.getElementById("score");
+      const currentEl = document.getElementById("current");
+      const quizEl = document.getElementById("quiz");
+      const resultEl = document.getElementById("result");
+
+      function loadQuestions() {
+        const current = quiz[currentIndex];
+        questionEl.textContent = current.question;
+        currentEl.textContent = currentIndex + 1;
+        optionsEl.innerHTML = "";
+        selected = null;
+        nextBtn.disabled = true;
+
+        current.options.forEach((option, index) => {
+          const div = document.createElement("div");
+          div.className = "option";
+          div.textContent = option;
+          div.onclick = () => selectOption(index);
+          optionsEl.appendChild(div);
+        });
+      }
+
+      function selectOption(index) {
+        const options = document.querySelectorAll(".option");
+        options.forEach((opt) => opt.classList.remove("selected"));
+        options[index].classList.add("selected");
+        selected = index;
+        nextBtn.disabled = false;
+      }
+
+      function checkAnswer() {
+        const options = document.querySelectorAll(".option");
+        const correctIndex = quiz[currentIndex].correct;
+
+        if (selected === correctIndex) {
+          options[selected].classList.add("correct");
+          score++;
+          scoreEl.textContent = score;
+        } else {
+          options[selected].classList.add("wrong");
+          options[correctIndex].classList.add("correct");
+        }
+
+        options.forEach((opt) => (opt.style.pointerEvent = "none"));
+      }
+
+      nextBtn.onclick = function () {
+        if (!document.querySelector(".correct")) {
+          checkAnswer();
+          nextBtn.textContent =
+            currentIndex < quiz.length - 1 ? "Continue" : "Show result";
+        } else {
+          currentIndex++;
+          if (currentIndex < quiz.length) {
+            loadQuestions();
+            nextBtn.textContent = "Next Question";
+          } else {
+            showResult();
+          }
+        }
+      };
+
+      function showResult() {
+        quizEl.classList.add("hidden");
+        resultEl.classList.add("show");
+
+        const percentage = (score / quiz.length) * 100;
+        document.getElementById(
+          "finalScore"
+        ).textContent = `${score} / ${quiz.length}`;
+
+        if (percentage >= 80) {
+          document.getElementById("message").textContent = "Excellent";
+        } else if (percentage >= 50) {
+          document.getElementById("message").textContent = "Good Job";
+        } else {
+          document.getElementById("message").textContent = "Keep Practicing ";
+        }
+      }
+
+      loadQuestions();
+    </script>
+  </body>
+</html>

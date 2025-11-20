@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cryto Tracker</title>
+
+    <style>
+      body {
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+
+      .crypto-card {
+        background: #f1f1f1;
+        border: 1px solid #ddd;
+        padding: 16px;
+        margin: 12px 0;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .price {
+        font-size: 24px;
+        font-weight: bold;
+        color: rgb(36, 148, 36);
+      }
+
+      button {
+        padding: 8px 16px;
+        margin: 4px;
+        border: none;
+        border-radius: 4px;
+        background-color: #007bff;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .status {
+        padding: 8px;
+        background-color: #e4e4e4;
+        border-radius: 4px;
+        display: none;
+      }
+    </style>
+    
+  </head>
+  <body>
+    <h1>Crypto Tracker</h1>
+
+    <div id="status" , class="status"></div>
+
+    <div class="crypto-card">
+      <p>Bitcoin</p>
+      <p class="price" id="btcPrice">$0</p>
+    </div>
+
+    <div class="crypto-card">
+      <p>Ethereum</p>
+      <p class="price" id="ethPrice">$0</p>
+    </div>
+
+    <div class="crypto-card">
+      <p>Dogecoin</p>
+      <p class="price" id="dogePrice">$0</p>
+    </div>
+
+    <div>
+      <button type="button" onclick="fetchPrice()">Update</button>
+      <button type="button" id="autoUpdateBtn" onclick="toggleAuto()">
+        Auto Update
+      </button>
+    </div>
+
+    <script>
+      const API_URL =
+        "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,dogecoin&vs_currencies=usd";
+
+      let autoInterval = null,
+        isAuto = false;
+
+      const status = document.getElementById("status");
+      const btcPrice = document.getElementById("btcPrice");
+      const ethPrice = document.getElementById("ethPrice");
+      const dogePrice = document.getElementById("dogePrice");
+
+      async function fetchPrice() {
+        try {
+          status.style.display = "block";
+          status.textContent = "Loading...";
+
+          const response = await fetch(API_URL);
+
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+
+          const data = await response.json();
+
+          btcPrice.textContent = `$${data.bitcoin.usd.toLocaleString()}`;
+          ethPrice.textContent = `$${data.ethereum.usd.toLocaleString()}`;
+          dogePrice.textContent = `$${data.dogecoin.usd.toFixed(4)}`;
+
+          status.textContent = "Price Updated ";
+
+          setTimeout(() => (status.style.display = "none"), 2000);
+        } catch (error) {
+          status.textContent = "Error loading price";
+        }
+      }
+
+      function toggleAuto() {
+        if (isAuto) {
+          clearInterval(autoInterval);
+          isAuto = false;
+          document.getElementById("autoUpdateBtn").textContent =
+            "Play Auto Update";
+        } else {
+          autoInterval = setInterval(fetchPrice, 5000);
+          isAuto = true;
+          document.getElementById("autoUpdateBtn").textContent =
+            "Stop Auto Update";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", fetchPrice);
+    </script>
+  </body>
+</html>
